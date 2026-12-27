@@ -24,12 +24,13 @@ const KEEP_FOR = 3600;
 
 const PER_PAGE = 15;
 const LAST_PAGE = 9;
+const SAFE = ["off", "moderate", "strict"];
 
 const HEADERS = {
   "x-robots-tag": "noindex, nofollow, noarchive",
   "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff",
-  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src https://stream.nightride.fm https://coderadio-admin-v2.freecodecamp.org; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
 };
 
 
@@ -48,10 +49,11 @@ export default {
 async function web(url, env, ctx) {
   const q = (url.searchParams.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 300);
   const page = Math.min(Math.max(parseInt(url.searchParams.get("page"), 10) || 0, 0), LAST_PAGE);
+  const safe = SAFE.includes(url.searchParams.get("safe")) ? url.searchParams.get("safe") : "moderate";
   if (!q) return json({ results: [] });
   if (!env.BRAVE_KEY) return json({ off: true });
 
-  const key = new Request(`${url.origin}/web?q=${encodeURIComponent(q.toLowerCase())}&page=${page}`);
+  const key = new Request(`${url.origin}/web?q=${encodeURIComponent(q.toLowerCase())}&page=${page}&safe=${safe}`);
   const kept = await caches.default.match(key);
   if (kept) return kept;
 
@@ -61,7 +63,7 @@ async function web(url, env, ctx) {
   if (used >= A_DAY) return json({ full: true });
 
   try {
-    const options = new URLSearchParams({ q, count: PER_PAGE, offset: page, safesearch: "moderate", result_filter: "web", text_decorations: "false" });
+    const options = new URLSearchParams({ q, count: PER_PAGE, offset: page, safesearch: safe, result_filter: "web", text_decorations: "false" });
     const answer = await fetch(`${BRAVE}?${options}`, { headers: { accept: "application/json", "x-subscription-token": env.BRAVE_KEY } });
     if (answer.status === 402 || answer.status === 429) return json({ full: true });
     if (!answer.ok) return json({ broken: true });

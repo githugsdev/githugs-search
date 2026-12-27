@@ -21,6 +21,10 @@ Brave gives $5 of free credit a month and that's about 1,000 searches. Dig and N
 
 It counts how many searches happen. It never saves what they were.
 
+## Music
+
+The stations are at the top of `public/music.js`. They come from [Nightride FM](https://nightride.fm) and [Code Radio](https://coderadio.freecodecamp.org). A new station also has to go in the `media-src` line in `worker.js`.
+
 ## Fonts and icons
 
-Atkinson Hyperlegible Next and Bricolage Grotesque. Both free under the SIL Open Font License. The icon is Phosphor (MIT).
+Atkinson Hyperlegible Next and Bricolage Grotesque. Both free under the SIL Open Font License. Icons are Phosphor (MIT).

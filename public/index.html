@@ -4,7 +4,7 @@
   made by githugs
   https://githugs.xyz
 -->
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
 
   <!-- ABOUT THIS PAGE -->
@@ -18,22 +18,40 @@
   <!-- MY FILES -->
   <link rel="search" type="application/opensearchdescription+xml" title="githugs" href="/opensearch.xml">
   <link rel="stylesheet" href="/style.css">
+  <script src="/look.js"></script>
+  <script src="/music.js" defer></script>
   <script src="/app.js" defer></script>
+  <script src="/settings.js" defer></script>
 
 </head>
 <body>
 
+  <!-- ICONS. phosphor -->
+  <svg hidden>
+    <symbol id="sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+    <symbol id="gear" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
+    <symbol id="notes" viewBox="0 0 256 256"><path d="M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z"/></symbol>
+    <symbol id="skip" viewBox="0 0 256 256"><path d="M200,32a8,8,0,0,0-8,8v69.23L72.43,34.45A15.95,15.95,0,0,0,48,47.88V208.12a16,16,0,0,0,24.43,13.43L192,146.77V216a8,8,0,0,0,16,0V40A8,8,0,0,0,200,32ZM64,207.93V48.05l127.84,80Z"/></symbol>
+    <symbol id="close" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  </svg>
+
   <!-- TOP -->
   <header>
-    <h1><a href="/">githugs</a></h1>
-    <form role="search" action="/">
+    <h1><a href="/" id="home">githugs</a></h1>
+    <form id="search" role="search" action="/">
       <label class="hide" for="q">Search the web</label>
       <input type="search" id="q" name="q" maxlength="300" autocomplete="off" autocapitalize="off" placeholder="Search the web" required>
-      <button type="submit" aria-label="Search">
-        <!-- phosphor magnifying glass -->
-        <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
-      </button>
+      <button type="submit" aria-label="Search"><svg aria-hidden="true"><use href="#glass"/></svg></button>
     </form>
+    <div class="buttons">
+      <button type="button" class="icon" id="music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true"><use href="#notes"/></svg></button>
+      <button type="button" class="icon" id="mode"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+      <button type="button" class="icon" id="cog" aria-label="Settings"><svg aria-hidden="true"><use href="#gear"/></svg></button>
+    </div>
   </header>
 
   <!-- RESULTS. app.js fills this in -->
@@ -42,6 +60,38 @@
     <ol id="list" role="list"></ol>
     <button type="button" id="more" hidden>More</button>
   </main>
+
+  <!-- MUSIC -->
+  <section id="player" aria-label="Music" hidden>
+    <button type="button" class="icon" id="play"><svg aria-hidden="true"><use href="#play-icon"/></svg></button>
+    <p><a id="station" target="_blank" rel="noopener noreferrer"></a><span id="music-note" role="status"></span></p>
+    <button type="button" class="icon" id="next" aria-label="Next station"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+    <button type="button" class="icon" id="music-off" aria-label="Turn the music off"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </section>
+
+  <!-- SETTINGS -->
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="choices">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon" aria-label="Close settings"><svg aria-hidden="true"><use href="#close"/></svg></button>
+
+      <fieldset>
+        <legend>Text size</legend>
+        <label><input type="radio" name="size" value="regular">Regular</label>
+        <label><input type="radio" name="size" value="big">Big</label>
+        <label><input type="radio" name="size" value="huge">Huge</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Safe search</legend>
+        <label><input type="radio" name="safe" value="off">Off</label>
+        <label><input type="radio" name="safe" value="moderate">Medium</label>
+        <label><input type="radio" name="safe" value="strict">Strict</label>
+      </fieldset>
+
+      <label class="switch"><input type="checkbox" name="tabs">Open results in a new tab</label>
+    </form>
+  </dialog>
 
 </body>
 </html>
