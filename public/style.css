@@ -36,7 +36,9 @@
   --read: Read, system-ui, sans-serif;
   --cute: Cute, system-ui, sans-serif;
   --soft: 0.75rem;
-  --wide: 40rem;
+  --side: clamp(1rem, 2.5vw, 1.75rem);
+  --box: 692px;
+  --column: 652px;
 
   color-scheme: dark;
 }
@@ -66,7 +68,7 @@
 
 body {
   margin: 0;
-  padding: 0 max(1rem, env(safe-area-inset-right)) 4rem max(1rem, env(safe-area-inset-left));
+  padding: 0 max(var(--side), env(safe-area-inset-right)) 4rem max(var(--side), env(safe-area-inset-left));
   background: var(--black);
   color: var(--text);
   font: 400 1.0625rem/1.5 var(--read);
@@ -82,7 +84,7 @@ button, input { font: inherit; color: inherit; }
 
 /* in the middle until you search */
 header {
-  max-width: var(--wide);
+  max-width: 584px;
   margin: 0 auto;
   padding-top: max(22vh, env(safe-area-inset-top));
 }
@@ -122,7 +124,7 @@ h1 a { color: var(--logo); text-decoration: none; }
 
 svg { display: block; width: 1.4rem; height: 1.4rem; fill: currentColor; }
 
-.buttons { position: absolute; top: max(0.75rem, env(safe-area-inset-top)); right: max(0.5rem, env(safe-area-inset-right)); display: flex; }
+.buttons { position: absolute; top: max(0.75rem, env(safe-area-inset-top)); right: max(var(--side) - 0.5rem, env(safe-area-inset-right)); display: flex; }
 
 .icon {
   display: grid;
@@ -139,21 +141,38 @@ svg { display: block; width: 1.4rem; height: 1.4rem; fill: currentColor; }
 
 .icon:hover { background: var(--tile); }
 .buttons .icon { width: 2.5rem; color: var(--text); }
+.buttons .support { display: flex; align-items: center; gap: 0.5rem; width: auto; padding: 0 0.6rem; text-decoration: none; }
 .buttons .icon[aria-pressed="true"] { background: var(--neon); color: var(--on-neon); }
 
-.searched header { padding-top: max(1rem, env(safe-area-inset-top)); }
+.searched header { max-width: var(--box); margin: 0; padding-top: max(1rem, env(safe-area-inset-top)); }
 .searched .buttons { top: max(0.5rem, env(safe-area-inset-top)); }
 .searched h1 { margin-bottom: 1rem; font-size: 1.75rem; text-align: left; }
 
-/* the biggest text on the smallest phones */
+/* just the cup when theres no room for the words */
+@media (max-width: 640px) {
+  :is([data-size="big"], [data-size="huge"]) .support span { display: none; }
+}
+
+@media (max-width: 1400px) {
+  .searched .support span { display: none; }
+}
+
 @media (max-width: 360px) {
-  [data-size="huge"] .buttons .icon { width: 1.85rem; }
+  .support span { display: none; }
+  :is([data-size="big"], [data-size="huge"]) .buttons .icon { justify-content: center; width: 1.85rem; padding: 0; }
+}
+
+/* on a big screen the logo goes next to the box and the results line up under it */
+@media (min-width: 1140px) {
+  .searched { padding-left: 180px; }
+  .searched h1 { position: absolute; top: 1.9rem; left: var(--side); margin: 0; }
+  .searched .buttons { top: 1.4rem; }
 }
 
 
 /* ==================== RESULTS ==================== */
 
-main { max-width: var(--wide); margin: 1.5rem auto 0; }
+main { max-width: var(--column); margin-top: 1.5rem; }
 #note { margin: 0; color: var(--dim); }
 #note:empty { display: none; }
 #note a { color: var(--text); text-underline-offset: 4px; }
@@ -189,7 +208,7 @@ li img { display: block; width: 6rem; height: 6rem; border-radius: var(--soft); 
 
 #player {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
+  right: max(var(--side), env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: flex;
   flex-wrap: wrap;
