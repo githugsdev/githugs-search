@@ -11,7 +11,7 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Settings for text size, safe search, and new tabs
 - A radio that keeps playing while you search
 
-Your settings stay in your browser. The Worker counts how many searches happen in a day and never saves what they were.
+Your settings stay in your browser. The Worker counts how many searches happen in a day. It keeps a set of results for an hour so the same search doesn't count twice and never saves who asked.
 
 ## Make your own
 
@@ -53,6 +53,7 @@ https://githugs.xyz/?q=%s
 | --- | --- |
 | `src/worker.js` | Talks to Brave. The daily limit is at the top. |
 | `public/index.html` | The page |
+| `public/about.html` | How it works and what happens to a search. Make it true for yours if you change things. |
 | `public/style.css` | Colors are at the top |
 | `public/js/app.js` | Searching and results |
 | `public/js/stations.js` | The radio stations |

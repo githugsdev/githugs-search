@@ -9,6 +9,7 @@
   RESULTS
   MUSIC
   SETTINGS
+  ABOUT
 */
 
 
@@ -30,7 +31,7 @@
   --neon: #d4ff00;
   --on-neon: #0a0a0a;
   --logo: #d4ff00;
-  --purple: #bd93f9;
+  --purple: #b79cff;
   --seen: #cfc3e6;
 
   --read: Read, system-ui, sans-serif;
@@ -121,6 +122,10 @@ h1 a { color: var(--logo); text-decoration: none; }
   color: var(--on-neon);
   cursor: pointer;
 }
+
+#blurb { margin: 1rem 0 0; color: var(--dim); text-align: center; }
+#blurb a { color: var(--text); white-space: nowrap; text-underline-offset: 4px; }
+.searched #blurb { display: none; }
 
 svg { display: block; width: 1.4rem; height: 1.4rem; fill: currentColor; }
 
@@ -285,3 +290,19 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--purple); outline-o
 
 .switch { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
 .switch input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--purple); }
+
+
+/* ==================== ABOUT ==================== */
+
+.about :is(header, main) { max-width: 40rem; margin: 0 auto; }
+.about header { padding-top: max(1.25rem, env(safe-area-inset-top)); }
+.about .logo { display: inline-block; padding: 0.5rem 0; color: var(--logo); font: 700 1.75rem/1 var(--cute); letter-spacing: -0.05em; text-decoration: none; }
+.about h1 { margin: 2.5rem 0 0.75rem; font-size: clamp(2.25rem, 9vw, 3.25rem); line-height: 1.05; text-align: left; text-wrap: balance; }
+.about h2 { margin: 2.5rem 0 0.5rem; }
+.about p { margin: 0 0 1rem; }
+.about ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.about li a, .about p a { display: inline; color: var(--purple); text-decoration: underline; text-underline-offset: 4px; }
+.about li b { color: var(--text); font: inherit; font-weight: 700; letter-spacing: 0; }
+.about code { padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: var(--tile); overflow-wrap: anywhere; }
+.about .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.5rem; }
+.about .big { padding: 0.75rem 1.25rem; border-radius: var(--soft); background: var(--neon); color: var(--on-neon); font-weight: 600; text-decoration: none; }
