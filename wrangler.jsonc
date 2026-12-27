@@ -1,0 +1,12 @@
+{
+  "name": "githugs-search",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "githugs.xyz", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // the worker goes first so every answer says noindex
+    "run_worker_first": true
+  }
+}
