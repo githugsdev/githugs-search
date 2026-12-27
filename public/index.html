@@ -18,10 +18,11 @@
   <!-- MY FILES -->
   <link rel="search" type="application/opensearchdescription+xml" title="githugs" href="/opensearch.xml">
   <link rel="stylesheet" href="/style.css">
-  <script src="/look.js"></script>
-  <script src="/music.js" defer></script>
-  <script src="/app.js" defer></script>
-  <script src="/settings.js" defer></script>
+  <script src="/js/look.js"></script>
+  <script src="/js/stations.js" defer></script>
+  <script src="/js/music.js" defer></script>
+  <script src="/js/app.js" defer></script>
+  <script src="/js/settings.js" defer></script>
 
 </head>
 <body>
@@ -34,8 +35,8 @@
     <symbol id="play-icon" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
     <symbol id="pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
     <symbol id="notes" viewBox="0 0 256 256"><path d="M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z"/></symbol>
-    <symbol id="skip" viewBox="0 0 256 256"><path d="M200,32a8,8,0,0,0-8,8v69.23L72.43,34.45A15.95,15.95,0,0,0,48,47.88V208.12a16,16,0,0,0,24.43,13.43L192,146.77V216a8,8,0,0,0,16,0V40A8,8,0,0,0,200,32ZM64,207.93V48.05l127.84,80Z"/></symbol>
     <symbol id="close" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="coffee" viewBox="0 0 256 256"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"/></symbol>
     <symbol id="glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
   </svg>
 
@@ -48,28 +49,33 @@
       <button type="submit" aria-label="Search"><svg aria-hidden="true"><use href="#glass"/></svg></button>
     </form>
     <div class="buttons">
+      <a class="icon" href="https://ko-fi.com/githugs" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee"><svg aria-hidden="true"><use href="#coffee"/></svg></a>
       <button type="button" class="icon" id="music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true"><use href="#notes"/></svg></button>
       <button type="button" class="icon" id="mode"><svg aria-hidden="true"><use href="#sun"/></svg></button>
       <button type="button" class="icon" id="cog" aria-label="Settings"><svg aria-hidden="true"><use href="#gear"/></svg></button>
     </div>
   </header>
 
-  <!-- RESULTS. app.js fills this in -->
+  <!-- RESULTS. js/app.js fills this in -->
   <main id="results" hidden>
     <p id="note" role="status"></p>
     <ol id="list" role="list"></ol>
     <button type="button" id="more" hidden>More</button>
   </main>
 
-  <!-- MUSIC -->
+  <!-- MUSIC. js/music.js runs this -->
   <section id="player" aria-label="Music" hidden>
+    <div id="tube" hidden></div>
     <button type="button" class="icon" id="play"><svg aria-hidden="true"><use href="#play-icon"/></svg></button>
-    <p><a id="station" target="_blank" rel="noopener noreferrer"></a><span id="music-note" role="status"></span></p>
-    <button type="button" class="icon" id="next" aria-label="Next station"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+    <div class="radio">
+      <label class="hide" for="station">Pick a station</label>
+      <select id="station"></select>
+      <p><span id="music-note" role="status"></span> · <a id="from" target="_blank" rel="noopener noreferrer"></a></p>
+    </div>
     <button type="button" class="icon" id="music-off" aria-label="Turn the music off"><svg aria-hidden="true"><use href="#close"/></svg></button>
   </section>
 
-  <!-- SETTINGS -->
+  <!-- SETTINGS. js/settings.js runs this -->
   <dialog id="settings" aria-labelledby="settings-title">
     <form method="dialog" id="choices">
       <h2 id="settings-title">Settings</h2>

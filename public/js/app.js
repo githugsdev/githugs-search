@@ -97,14 +97,32 @@ function stop(why) {
 
 /* ==================== RESULTS ==================== */
 
-function row({ title, url, about, age }) {
+function row({ title, url, about, age, picture }) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = url;
   link.rel = "noopener noreferrer";
   link.append(part("span", where(url)), part("b", title));
   item.append(link, part("p", [age, about].filter(Boolean).join(" · ")));
+  if (picture) item.append(photo(picture, url));
   return item;
+}
+
+// the title is already a link so this one stays out of the way of the keyboard
+function photo(picture, url) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.rel = "noopener noreferrer";
+  link.className = "picture";
+  link.tabIndex = -1;
+  link.setAttribute("aria-hidden", "true");
+  const image = document.createElement("img");
+  image.alt = "";
+  image.loading = "lazy";
+  image.addEventListener("error", () => link.remove());
+  image.src = picture;
+  link.append(image);
+  return link;
 }
 
 function part(tag, text) {

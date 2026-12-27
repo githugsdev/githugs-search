@@ -3,5 +3,5 @@
   <ShortName>githugs</ShortName>
   <Description>Search the web with githugs</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Url type="text/html" method="get" template="https://githugs.xyz/?q={searchTerms}"/>
+  <Url type="text/html" method="get" template="SITE/?q={searchTerms}"/>
 </OpenSearchDescription>
