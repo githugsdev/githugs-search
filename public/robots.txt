@@ -1,2 +1,13 @@
+# Keeps this out of search engines
 User-agent: *
 Disallow: /
+
+# These make the preview card when someone shares the link
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Discordbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+User-agent: WhatsApp
+Allow: /
