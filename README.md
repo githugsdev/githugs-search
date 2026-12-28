@@ -59,6 +59,7 @@ https://githugs.xyz/?q=%s
 | `public/js/stations.js` | The radio stations |
 | `public/js/music.js` | The player |
 | `public/js/settings.js` | The settings box and the light switch |
+| `public/js/support.js` | The support box. Nothing loads from Ko-fi until the button gets pressed |
 | `public/js/look.js` | Saves settings and sets the colors before the page shows |
 
 ## Things to change
@@ -66,7 +67,7 @@ https://githugs.xyz/?q=%s
 - **Colors:** the variables at the top of `public/style.css`
 - **Stations:** `public/js/stations.js`. A new audio station also goes in `MUSIC` in `src/worker.js`.
 - **Searches a day:** `A_DAY` in `src/worker.js`. Brave's free credit covers about 1,000 a month. After the limit the page opens Brave Search so it still works.
-- **Name and donate button:** `public/index.html` and `public/opensearch.xml`. Please swap my Ko-fi link for yours.
+- **Name and donate button:** `public/index.html`, `public/opensearch.xml`, and the Ko-fi address in `public/js/support.js`. Please swap my Ko-fi for yours.
 
 ## Help make it better
 

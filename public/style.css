@@ -9,6 +9,7 @@
   RESULTS
   MUSIC
   SETTINGS
+  SUPPORT
   ABOUT
 */
 
@@ -290,6 +291,19 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--purple); outline-o
 
 .switch { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
 .switch input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--purple); }
+
+
+/* ==================== SUPPORT ==================== */
+
+#support { width: min(28rem, 100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); }
+#support[open] { display: flex; flex-direction: column; }
+#support form { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0.75rem 0.5rem 1.25rem; }
+#support p { margin: 0; padding: 0.75rem 1.25rem 1rem; color: var(--dim); }
+#support a { color: var(--text); text-underline-offset: 4px; }
+
+/* ko-fi's panel is see through and light so it needs white behind it */
+#jar { flex: 0 1 36rem; min-height: 12rem; margin: 0 0.75rem; overflow: hidden; border-radius: 0.75rem; background: #fff; }
+#jar iframe { display: block; width: 100%; height: 100%; border: 0; color-scheme: light; }
 
 
 /* ==================== ABOUT ==================== */

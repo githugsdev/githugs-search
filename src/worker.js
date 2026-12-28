@@ -29,6 +29,7 @@ const SAFE = ["off", "moderate", "strict"];
 const BRAVE = "https://api.search.brave.com/res/v1/web/search";
 const PICTURES = "https://imgs.search.brave.com";
 const VIDEOS = "https://www.youtube-nocookie.com";
+const KOFI = "https://ko-fi.com";
 
 /* every site a station plays from */
 const MUSIC = [
@@ -51,7 +52,7 @@ const ALLOWED = [
   "form-action 'self'",
   `img-src 'self' data: ${PICTURES}`,
   `media-src ${MUSIC.join(" ")}`,
-  `frame-src ${VIDEOS}`,
+  `frame-src ${VIDEOS} ${KOFI}`,
   "base-uri 'none'",
   "frame-ancestors 'none'",
 ];
