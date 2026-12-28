@@ -31,7 +31,6 @@ const SAFE_SEARCH = ["off", "moderate", "strict"];
 
 const BRAVE = "https://api.search.brave.com/res/v1/web/search";
 const PICTURES = "https://imgs.search.brave.com";
-const KOFI = "https://ko-fi.com";
 
 // Counts visits on my own site. If you made your own copy this does nothing
 const COUNTS = "https://counts.githugs.workers.dev";
@@ -56,7 +55,6 @@ const CONTENT_SECURITY_POLICY = [
   "form-action 'self'",
   `img-src 'self' data: ${PICTURES}`,
   `media-src ${MUSIC.join(" ")}`,
-  `frame-src ${KOFI}`,
   "base-uri 'none'",
   "frame-ancestors 'none'",
 ].join("; ");
