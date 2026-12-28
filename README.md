@@ -66,7 +66,7 @@ https://githugs.xyz/?q=%s
 
 - **Colors:** the variables at the top of `public/style.css`
 - **Stations:** `public/js/stations.js`. A new audio station also goes in `MUSIC` in `src/worker.js`.
-- **Searches a day:** `A_DAY` in `src/worker.js`. Brave's free credit covers about 1,000 a month. After the limit the page opens Brave Search so it still works.
+- **Searches a day:** `DAILY_LIMIT` in `src/worker.js`. Brave's free credit covers about 1,000 a month. After the limit the page opens Brave Search so it still works.
 - **Name, fork link, and donate button:** `public/index.html`, `public/opensearch.xml`, and the Ko-fi address in `public/js/support.js`. Please swap my Ko-fi for yours.
 
 ## Help make it better

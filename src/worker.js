@@ -1,39 +1,42 @@
-/*
-  GITHUGS SEARCH WORKER
-  Made by githugs
+// GITHUGS SEARCH WORKER
+// Made by githugs
+//
+// Serves the page and asks Brave for results.
+// The key is a secret in Cloudflare called BRAVE_KEY
+//
+// SETTINGS
+// HEADERS
+// CLEANING UP
+// BRAVE
+// SAVING
+// SEARCH
+// START
 
-  Serves the page and asks Brave for results.
-  The key is a secret in Cloudflare called BRAVE_KEY
+// ==================== SETTINGS ====================
 
-  SETTINGS
-  HEADERS
-  START
-  SEARCH
-  HELPERS
-*/
+// Brave gives about 1000 free searches a month.
+// After this many in a day the page opens Brave instead
+const DAILY_LIMIT = 20;
 
+// The same search twice in an hour only counts once
+const HOUR_IN_SECONDS = 3600;
 
-/* ==================== SETTINGS ==================== */
+// A little over a day so the count lasts until the next one starts
+const COUNT_IN_SECONDS = 90000;
 
-/* Brave gives about 1000 free searches a month. After this many in a day the page opens Brave instead */
-const A_DAY = 20;
-
-/* The same search twice in an hour only counts once */
-const KEEP_FOR = 3600;
-
-const PER_PAGE = 15;
+const RESULTS_PER_PAGE = 15;
 const LAST_PAGE = 9;
-const LONGEST = 300;
-const SAFE = ["off", "moderate", "strict"];
+const MAX_QUERY_LENGTH = 300;
+const SAFE_SEARCH = ["off", "moderate", "strict"];
 
 const BRAVE = "https://api.search.brave.com/res/v1/web/search";
 const PICTURES = "https://imgs.search.brave.com";
 const KOFI = "https://ko-fi.com";
 
-/* Counts visits on my own site. If you made your own copy this does nothing */
+// Counts visits on my own site. If you made your own copy this does nothing
 const COUNTS = "https://counts.githugs.workers.dev";
 
-/* Every site a station plays from */
+// Every site a station plays from
 const MUSIC = [
   "https://*.laut.fm",
   "https://*.rainwave.cc",
@@ -41,11 +44,10 @@ const MUSIC = [
   "https://stream.nightride.fm",
 ];
 
+// ==================== HEADERS ====================
 
-/* ==================== HEADERS ==================== */
-
-/* The page can only load what's on this list */
-const ALLOWED = [
+// The page can only load what's on this list
+const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",
@@ -57,100 +59,56 @@ const ALLOWED = [
   `frame-src ${KOFI}`,
   "base-uri 'none'",
   "frame-ancestors 'none'",
-];
+].join("; ");
 
 const HEADERS = {
-  "content-security-policy": ALLOWED.join("; "),
+  "content-security-policy": CONTENT_SECURITY_POLICY,
   "referrer-policy": "no-referrer",
   "x-content-type-options": "nosniff",
   "x-robots-tag": "noindex, nofollow, noarchive",
 };
 
-
-/* ==================== START ==================== */
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.pathname === "/web") return dress(await web(url, env, ctx));
-    if (url.pathname === "/opensearch.xml") return dress(await browserCard(request, url, env));
-    return dress(await env.ASSETS.fetch(request));
-  },
-};
-
-/* Tells browsers how to add this as a search engine. It fills in whatever address it's on */
-async function browserCard(request, url, env) {
-  const card = await (await env.ASSETS.fetch(request)).text();
-  return new Response(card.replace("SITE", url.origin), { headers: { "content-type": "application/opensearchdescription+xml" } });
-}
-
-
-/* ==================== SEARCH ==================== */
-
-async function web(url, env, ctx) {
-  const { q, page, safe } = asked(url.searchParams);
-  if (!q) return json({ results: [] });
-  if (!env.BRAVE_KEY) return json({ off: true });
-
-  const key = new Request(`${url.origin}/kept?${new URLSearchParams({ q: q.toLowerCase(), page, safe })}`);
-  const kept = await caches.default.match(key);
-  if (kept) return kept;
-
-  /* Only counts how many. Never what */
-  const today = new Request(`${url.origin}/count/${new Date().toISOString().slice(0, 10)}`);
-  const used = Number(await caches.default.match(today).then((count) => count?.text()) || 0);
-  if (used >= A_DAY) return json({ full: true });
-
-  try {
-    const answer = await askBrave(env.BRAVE_KEY, { q, offset: page, safesearch: safe });
-    if (answer.status === 402 || answer.status === 429) return json({ full: true });
-    if (!answer.ok) return json({ broken: true });
-
-    const found = await answer.json();
-    const results = (found.web?.results || []).filter(({ url }) => /^https?:/.test(url)).map(tidy);
-    const more = Boolean(found.query?.more_results_available) && page < LAST_PAGE;
-
-    const done = json({ results, more }, KEEP_FOR);
-    ctx.waitUntil(caches.default.put(key, done.clone()));
-    ctx.waitUntil(caches.default.put(today, new Response(String(used + 1), { headers: { "cache-control": "public, max-age=90000" } })));
-    return done;
-  } catch {
-    return json({ broken: true });
+function addHeaders(response) {
+  const newResponse = new Response(response.body, response);
+  for (const [name, value] of Object.entries(HEADERS)) {
+    newResponse.headers.set(name, value);
   }
+  return newResponse;
 }
 
-/* Cleans up what the page sent */
-function asked(sent) {
+function makeJson(body, secondsToKeep = 0) {
+  const cacheControl = secondsToKeep
+    ? `public, max-age=${secondsToKeep}`
+    : "no-store";
+  return Response.json(body, { headers: { "cache-control": cacheControl } });
+}
+
+// ==================== CLEANING UP ====================
+
+function clamp(number, min, max) {
+  return Math.min(Math.max(number, min), max);
+}
+
+// Anything can end up in the address so this only lets good values through
+function readSearch(params) {
+  const query = params.get("q") ?? "";
+  const page = parseInt(params.get("page"), 10) || 0;
+  const safe = params.get("safe");
+
   return {
-    q: (sent.get("q") || "").replace(/\s+/g, " ").trim().slice(0, LONGEST),
-    page: Math.min(Math.max(parseInt(sent.get("page"), 10) || 0, 0), LAST_PAGE),
-    safe: SAFE.includes(sent.get("safe")) ? sent.get("safe") : "moderate",
+    query: query.replace(/\s+/g, " ").trim().slice(0, MAX_QUERY_LENGTH),
+    page: clamp(page, 0, LAST_PAGE),
+    safe: SAFE_SEARCH.includes(safe) ? safe : "moderate",
   };
 }
 
-function askBrave(key, options) {
-  const search = new URLSearchParams({ ...options, count: PER_PAGE, result_filter: "web", text_decorations: "false" });
-  return fetch(`${BRAVE}?${search}`, { headers: { accept: "application/json", "x-subscription-token": key } });
-}
-
-/* Keeps only what the page shows */
-function tidy({ title, url, description, age, thumbnail }) {
-  return { title: plain(title), url, about: plain(description), age: plain(age), picture: photo(thumbnail) };
-}
-
-/* Only Brave's own copies so the site with the picture never sees who searched. Logos stay out */
-function photo(thumbnail) {
-  if (thumbnail?.src?.startsWith(`${PICTURES}/`) && !thumbnail.logo) return thumbnail.src;
-}
-
-
-/* ==================== HELPERS ==================== */
-
-/* Brave sends little bits of HTML in the words */
-function plain(text) {
+// Brave sends little bits of HTML in the words
+function removeHtml(text) {
   return String(text || "")
     .replace(/<[^>]+>/g, "")
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
+      String.fromCodePoint(parseInt(code, 16)),
+    )
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(code))
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<")
@@ -160,13 +118,151 @@ function plain(text) {
     .trim();
 }
 
-function json(body, keepFor = 0) {
-  return Response.json(body, { headers: { "cache-control": keepFor ? `public, max-age=${keepFor}` : "no-store" } });
+// Only Brave's own copies so the site with the picture never sees who searched.
+// Logos stay out
+function getPicture(thumbnail) {
+  const isBraveCopy = thumbnail?.src?.startsWith(`${PICTURES}/`);
+  return isBraveCopy && !thumbnail.logo ? thumbnail.src : undefined;
 }
 
-/* Puts the headers on every answer */
-function dress(response) {
-  const dressed = new Response(response.body, response);
-  for (const [name, value] of Object.entries(HEADERS)) dressed.headers.set(name, value);
-  return dressed;
+// Keeps only what the page shows
+function makeResult({ title, url, description, age, thumbnail }) {
+  return {
+    title: removeHtml(title),
+    url,
+    about: removeHtml(description),
+    age: removeHtml(age),
+    picture: getPicture(thumbnail),
+  };
 }
+
+function isWebPage({ url }) {
+  return /^https?:/.test(url);
+}
+
+// ==================== BRAVE ====================
+
+function askBrave(key, { query, page, safe }) {
+  const params = new URLSearchParams({
+    q: query,
+    offset: page,
+    safesearch: safe,
+    count: RESULTS_PER_PAGE,
+    result_filter: "web",
+    text_decorations: "false",
+  });
+
+  return fetch(`${BRAVE}?${params}`, {
+    headers: { accept: "application/json", "x-subscription-token": key },
+  });
+}
+
+// 402 means the free searches ran out and 429 means too many at once
+function isOutOfSearches({ status }) {
+  return status === 402 || status === 429;
+}
+
+// ==================== SAVING ====================
+
+// The cache only takes web addresses so these are made up ones
+function getSearchKey(origin, { query, page, safe }) {
+  const params = new URLSearchParams({ q: query.toLowerCase(), page, safe });
+  return new Request(`${origin}/kept?${params}`);
+}
+
+function getCountKey(origin) {
+  const today = new Date().toISOString().slice(0, 10);
+  return new Request(`${origin}/count/${today}`);
+}
+
+// Only counts how many. Never what
+async function readCount(key) {
+  const saved = await caches.default.match(key);
+  return saved ? Number(await saved.text()) : 0;
+}
+
+function saveCount(key, count) {
+  const response = new Response(String(count), {
+    headers: { "cache-control": `public, max-age=${COUNT_IN_SECONDS}` },
+  });
+  return caches.default.put(key, response);
+}
+
+// ==================== SEARCH ====================
+
+// Answers with results, or says why there aren't any.
+// off means there's no key, full means it's out of searches, and broken is anything else
+async function search(url, env, ctx) {
+  const asked = readSearch(url.searchParams);
+  if (!asked.query) {
+    return makeJson({ results: [] });
+  }
+  if (!env.BRAVE_KEY) {
+    return makeJson({ off: true });
+  }
+
+  const searchKey = getSearchKey(url.origin, asked);
+  const saved = await caches.default.match(searchKey);
+  if (saved) {
+    return saved;
+  }
+
+  const countKey = getCountKey(url.origin);
+  const count = await readCount(countKey);
+  if (count >= DAILY_LIMIT) {
+    return makeJson({ full: true });
+  }
+
+  try {
+    const response = await askBrave(env.BRAVE_KEY, asked);
+    if (isOutOfSearches(response)) {
+      return makeJson({ full: true });
+    }
+    if (!response.ok) {
+      return makeJson({ broken: true });
+    }
+
+    const { web, query } = await response.json();
+    const results = (web?.results ?? []).filter(isWebPage).map(makeResult);
+    const more =
+      Boolean(query?.more_results_available) && asked.page < LAST_PAGE;
+    const answer = makeJson({ results, more }, HOUR_IN_SECONDS);
+
+    ctx.waitUntil(caches.default.put(searchKey, answer.clone()));
+    ctx.waitUntil(saveCount(countKey, count + 1));
+    return answer;
+  } catch {
+    return makeJson({ broken: true });
+  }
+}
+
+// Tells browsers how to add this as a search engine. It fills in whatever address it's on
+async function makeOpenSearch(request, url, env) {
+  const file = await env.ASSETS.fetch(request);
+  const text = await file.text();
+
+  return new Response(text.replace("SITE", url.origin), {
+    headers: { "content-type": "application/opensearchdescription+xml" },
+  });
+}
+
+// ==================== START ====================
+
+function getResponse(request, env, ctx) {
+  const url = new URL(request.url);
+
+  switch (url.pathname) {
+    case "/web":
+      return search(url, env, ctx);
+    case "/opensearch.xml":
+      return makeOpenSearch(request, url, env);
+    default:
+      return env.ASSETS.fetch(request);
+  }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    return addHeaders(await getResponse(request, env, ctx));
+  },
+};

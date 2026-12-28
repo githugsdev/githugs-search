@@ -1,50 +1,53 @@
-/*
-  GITHUGS SEARCH LOOK
-  Made by githugs
+// GITHUGS SEARCH LOOK
+// Made by githugs
+//
+// Runs first so the page never flashes the wrong color
+//
+// SAVING
+// LIGHT AND DARK
+// TEXT SIZE
 
-  Runs first so the page never flashes the wrong color
+// ==================== SAVING ====================
 
-  SAVING
-  LIGHT AND DARK
-  TEXT SIZE
-*/
-
-
-/* ==================== SAVING ==================== */
-
-// Everything stays in this browser
-function read(name, empty) {
+// Everything stays in this browser. Some browsers block storage, so both of
+// these are allowed to fail
+function readSetting(name, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(`githugs-${name}`)) ?? empty;
+    return JSON.parse(localStorage.getItem(`githugs-${name}`)) ?? fallback;
   } catch {
-    return empty;
+    return fallback;
   }
 }
 
-function keep(name, what) {
+function saveSetting(name, value) {
   try {
-    localStorage.setItem(`githugs-${name}`, JSON.stringify(what));
-  } catch {}
+    localStorage.setItem(`githugs-${name}`, JSON.stringify(value));
+  } catch {
+    // It still changes, it just won't be remembered
+  }
 }
 
+// ==================== LIGHT AND DARK ====================
 
-/* ==================== LIGHT AND DARK ==================== */
-
-const root = document.documentElement;
-const deviceDark = matchMedia("(prefers-color-scheme: dark)");
+const darkPreference = matchMedia("(prefers-color-scheme: dark)");
 
 // Goes with the device until you pick one
-function drawMode() {
-  const mode = read("mode", deviceDark.matches ? "dark" : "light");
-  root.dataset.mode = mode;
-  document.querySelector('meta[name="theme-color"]').content = mode === "dark" ? "#0a0a0a" : "#fff8fc";
+function showMode() {
+  const deviceMode = darkPreference.matches ? "dark" : "light";
+  const mode = readSetting("mode", deviceMode);
+
+  document.documentElement.dataset.mode = mode;
+  document.querySelector('meta[name="theme-color"]').content =
+    mode === "dark" ? "#0a0a0a" : "#fff8fc";
 }
 
-deviceDark.addEventListener("change", drawMode);
-drawMode();
+darkPreference.addEventListener("change", showMode);
+showMode();
 
+// ==================== TEXT SIZE ====================
 
-/* ==================== TEXT SIZE ==================== */
+function showTextSize() {
+  document.documentElement.dataset.size = readSetting("size", "regular");
+}
 
-const drawSize = () => { root.dataset.size = read("size", "regular"); };
-drawSize();
+showTextSize();

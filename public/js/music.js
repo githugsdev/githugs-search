@@ -1,106 +1,135 @@
-/*
-  GITHUGS SEARCH MUSIC
-  Made by githugs
-
-  A little radio that keeps playing while you search. The stations are in stations.js
-
-  PAGE
-  PICKER
-  PLAYER
-  BUTTONS
-*/
-
-
-/* ==================== PAGE ==================== */
+// GITHUGS SEARCH MUSIC
+// Made by githugs
+//
+// A little radio that keeps playing while you search. The stations are in stations.js
+//
+// STATIONS
+// PLAYER
+// START
 
 const player = document.getElementById("player");
 const musicButton = document.getElementById("music");
 const playButton = document.getElementById("play");
-const offButton = document.getElementById("music-off");
-const picker = document.getElementById("station");
-const musicNote = document.getElementById("music-note");
-const from = document.getElementById("from");
+const stationPicker = document.getElementById("station");
 
 const audio = new Audio();
-let playing = false;
+let isPlaying = false;
 
+// ==================== STATIONS ====================
 
-/* ==================== PICKER ==================== */
+const allStations = Object.values(STATIONS).flat();
 
-const all = Object.values(STATIONS).flat();
-
-for (const [kind, stations] of Object.entries(STATIONS)) {
-  const group = document.createElement("optgroup");
-  group.label = kind;
-  group.append(...stations.map(({ name }) => new Option(name, name)));
-  picker.append(group);
+function findStation(name) {
+  return allStations.find((station) => station.name === name);
 }
 
-picker.value = (all.find(({ name }) => name === read("radio", "")) || all[0]).name;
-const picked = () => all.find(({ name }) => name === picker.value);
-
-
-/* ==================== PLAYER ==================== */
-
-function drawPlayer(words) {
-  musicNote.textContent = words;
-  from.textContent = picked().by;
-  from.href = picked().site;
-  playButton.setAttribute("aria-label", playing ? "Pause" : "Play");
-  playButton.querySelector("use").setAttribute("href", playing ? "#pause" : "#play-icon");
+function getStation() {
+  return findStation(stationPicker.value);
 }
 
-function play() {
-  hush();
-  playing = true;
-  audio.src = picked().stream;
-  drawPlayer("Tuning in");
-  audio.play().catch((problem) => {
-    if (problem.name !== "AbortError") quiet("Not playing right now");
-  });
+function fillStationPicker() {
+  for (const [kind, stations] of Object.entries(STATIONS)) {
+    const group = document.createElement("optgroup");
+    group.label = kind;
+    group.append(...stations.map(({ name }) => new Option(name, name)));
+    stationPicker.append(group);
+  }
+
+  // A saved station might not be on the list anymore
+  const lastStation = findStation(readSetting("radio", ""));
+  stationPicker.value = (lastStation ?? allStations[0]).name;
+}
+
+// ==================== PLAYER ====================
+
+function updatePlayer(status) {
+  const { by, site } = getStation();
+  const credit = document.getElementById("from");
+
+  credit.textContent = by;
+  credit.href = site;
+  document.getElementById("music-note").textContent = status;
+  playButton.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+  playButton
+    .querySelector("use")
+    .setAttribute("href", isPlaying ? "#pause" : "#play-icon");
 }
 
 // It's live radio so it lets go of the stream instead of holding its place
-function hush() {
-  playing = false;
+function stopAudio() {
+  isPlaying = false;
   audio.pause();
   audio.removeAttribute("src");
   audio.load();
 }
 
-function quiet(words = "Paused") {
-  hush();
-  drawPlayer(words);
+function stopMusic(status = "Paused") {
+  stopAudio();
+  updatePlayer(status);
 }
 
-function showPlayer(open) {
-  player.hidden = !open;
-  document.body.classList.toggle("has-player", open);
-  musicButton.setAttribute("aria-pressed", String(open));
+async function startMusic() {
+  stopAudio();
+  isPlaying = true;
+  audio.src = getStation().stream;
+  updatePlayer("Tuning in");
+
+  try {
+    await audio.play();
+  } catch (error) {
+    // Pausing or changing stations while it's tuning in isn't a problem
+    if (error.name !== "AbortError") {
+      stopMusic("Not playing right now");
+    }
+  }
 }
 
-audio.addEventListener("playing", () => drawPlayer("On air"));
-audio.addEventListener("waiting", () => playing && drawPlayer("Tuning in"));
+function togglePlaying() {
+  if (isPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
 
+function showPlayer(isOpen) {
+  player.hidden = !isOpen;
+  document.body.classList.toggle("has-player", isOpen);
+  musicButton.setAttribute("aria-pressed", String(isOpen));
+}
 
-/* ==================== BUTTONS ==================== */
+function togglePlayer() {
+  const isOpen = player.hidden;
+  showPlayer(isOpen);
 
-musicButton.addEventListener("click", () => {
-  const open = player.hidden;
-  showPlayer(open);
-  if (open) play();
-  else quiet();
+  if (isOpen) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+}
+
+// ==================== START ====================
+
+audio.addEventListener("playing", () => updatePlayer("On air"));
+audio.addEventListener("waiting", () => {
+  if (isPlaying) {
+    updatePlayer("Tuning in");
+  }
 });
 
-playButton.addEventListener("click", () => (playing ? quiet() : play()));
+musicButton.addEventListener("click", togglePlayer);
+playButton.addEventListener("click", togglePlaying);
 
-picker.addEventListener("change", () => {
-  keep("radio", picker.value);
-  play();
+stationPicker.addEventListener("change", () => {
+  saveSetting("radio", stationPicker.value);
+  startMusic();
 });
 
-offButton.addEventListener("click", () => {
-  quiet();
+document.getElementById("music-off").addEventListener("click", () => {
+  stopMusic();
   showPlayer(false);
   musicButton.focus();
 });
+
+fillStationPicker();
