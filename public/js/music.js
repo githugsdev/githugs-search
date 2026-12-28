@@ -13,8 +13,6 @@
 
 /* ==================== PAGE ==================== */
 
-const TUBE = "https://www.youtube-nocookie.com/embed/";
-
 const player = document.getElementById("player");
 const musicButton = document.getElementById("music");
 const playButton = document.getElementById("play");
@@ -22,7 +20,6 @@ const offButton = document.getElementById("music-off");
 const picker = document.getElementById("station");
 const musicNote = document.getElementById("music-note");
 const from = document.getElementById("from");
-const tubeBox = document.getElementById("tube");
 
 const audio = new Audio();
 let playing = false;
@@ -56,24 +53,11 @@ function drawPlayer(words) {
 function play() {
   hush();
   playing = true;
-  if (picked().tube) return playTube();
   audio.src = picked().stream;
   drawPlayer("Tuning in");
   audio.play().catch((problem) => {
     if (problem.name !== "AbortError") quiet("Not playing right now");
   });
-}
-
-function playTube() {
-  const frame = document.createElement("iframe");
-  frame.title = picked().name;
-  frame.allow = "autoplay; encrypted-media";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups");
-  frame.src = `${TUBE}${picked().tube}?autoplay=1&rel=0&playsinline=1`;
-  tubeBox.replaceChildren(frame);
-  tubeBox.hidden = false;
-  drawPlayer("On YouTube");
 }
 
 // its live radio so it lets go of the stream instead of holding its place
@@ -82,8 +66,6 @@ function hush() {
   audio.pause();
   audio.removeAttribute("src");
   audio.load();
-  tubeBox.replaceChildren();
-  tubeBox.hidden = true;
 }
 
 function quiet(words = "Paused") {

@@ -78,7 +78,6 @@ If you like it you can [support this project](https://ko-fi.com/githugs).
 ## Credits
 
 - Radio from [Code Radio](https://coderadio.freecodecamp.org), [laut.fm](https://laut.fm/lofi), [Rainwave](https://rainwave.cc), and [Nightride FM](https://nightride.fm)
-- Nintendo lo-fi is a YouTube stream by [Studio Lo-Fi](https://www.youtube.com/@studio_lofibeats)
 - Icons are [Phosphor](https://phosphoricons.com) (MIT, in `public/LICENSE-phosphor.txt`)
 - Fonts are Atkinson Hyperlegible Next and Bricolage Grotesque (SIL Open Font License, in `public/fonts`)
 
