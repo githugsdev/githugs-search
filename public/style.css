@@ -31,7 +31,7 @@
   --neon: #d4ff00;
   --on-neon: #0a0a0a;
   --logo: #d4ff00;
-  --purple: #cf9fff;
+  --purple: #c685ff;
   --seen: #cfc3e6;
 
   --read: Read, system-ui, sans-serif;
@@ -306,3 +306,6 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--purple); outline-o
 .about code { padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: var(--tile); overflow-wrap: anywhere; }
 .about .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.5rem; }
 .about .big { padding: 0.75rem 1.25rem; border-radius: var(--soft); background: var(--neon); color: var(--on-neon); font-weight: 600; text-decoration: none; }
+
+/* no double tap zoom. pinch still works */
+html { touch-action: manipulation; }
