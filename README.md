@@ -11,7 +11,7 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Settings for text size, safe search, and new tabs
 - A radio that keeps playing while you search
 
-Your settings stay in your browser. The Worker counts how many searches happen in a day. It keeps a set of results for an hour so the same search doesn't count twice and never saves who asked.
+Your settings stay in your browser. The Worker counts how many searches happen in a day. It keeps a set of results for an hour so the same search doesn't count twice and never saves who asked. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
 
 ## Make your own
 
