@@ -73,7 +73,7 @@ https://githugs.xyz/?q=%s
 
 Fork it and send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the short version of how I like things. If you find a bug or have an idea then open an issue.
 
-If you like it you can [support this project](https://ko-fi.com/githugs).
+If you like it you can [support me on Ko-fi](https://ko-fi.com/githugs).
 
 ## Credits
 
