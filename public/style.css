@@ -401,16 +401,17 @@ li img {
 footer {
   margin-top: auto;
   padding-top: 3rem;
+  color: var(--dim);
   text-align: center;
 }
 
 footer a {
-  color: var(--dim);
+  color: var(--text);
   text-underline-offset: 4px;
 }
 
 footer a:hover {
-  color: var(--text);
+  color: var(--orchid);
 }
 
 .searched footer {
