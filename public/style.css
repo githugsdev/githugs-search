@@ -228,14 +228,6 @@ svg {
   width: 2.5rem;
   color: var(--text);
 }
-.buttons .support {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: auto;
-  padding: 0 0.6rem;
-  text-decoration: none;
-}
 .buttons .icon[aria-pressed="true"] {
   background: var(--neon);
   color: var(--on-neon);
@@ -255,26 +247,8 @@ svg {
   text-align: left;
 }
 
-/* Just the cup when there's no room for the words */
-@media (width <= 640px) {
-  :is([data-size="big"], [data-size="huge"]) .support span {
-    display: none;
-  }
-  .searched .fork {
-    display: none;
-  }
-}
-
-@media (width <= 1400px) {
-  .searched .support span {
-    display: none;
-  }
-}
-
+/* Smaller buttons so they fit next to big text */
 @media (width <= 360px) {
-  .support span {
-    display: none;
-  }
   :is([data-size="big"], [data-size="huge"]) .buttons .icon {
     justify-content: center;
     width: 1.85rem;
@@ -392,16 +366,18 @@ li img {
 
 /* ==================== BOTTOM ==================== */
 
-:is(header, main) {
+:is(header, main, footer) {
   width: 100%;
 }
 
 /* Stays at the bottom even when there's nothing above it */
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
   margin-top: auto;
   padding-top: 3rem;
   color: var(--dim);
-  text-align: center;
 }
 
 footer a {
@@ -411,11 +387,6 @@ footer a {
 
 footer a:hover {
   color: var(--orchid);
-}
-
-.searched footer {
-  max-width: var(--column);
-  text-align: left;
 }
 
 /* ==================== MUSIC ==================== */
@@ -572,6 +543,12 @@ fieldset label:has(:focus-visible) {
 .about :is(header, main) {
   max-width: 40rem;
   margin: 0 auto;
+}
+/* Lines up with the words */
+.about footer {
+  display: block;
+  max-width: 40rem;
+  margin-inline: auto;
 }
 .about header {
   padding-top: max(1.25rem, env(safe-area-inset-top));
