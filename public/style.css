@@ -157,6 +157,7 @@ svg { display: block; width: 1.4rem; height: 1.4rem; fill: currentColor; }
 /* just the cup when theres no room for the words */
 @media (max-width: 640px) {
   :is([data-size="big"], [data-size="huge"]) .support span { display: none; }
+  .searched .fork { display: none; }
 }
 
 @media (max-width: 1400px) {
