@@ -53,7 +53,7 @@
     </form>
     <p id="blurb">Your new favorite search engine. <a href="/about">How it works</a></p>
     <div class="buttons">
-      <a class="icon support" href="https://ko-fi.com/githugs" target="_blank" rel="noopener noreferrer" aria-label="Support my projects"><svg aria-hidden="true"><use href="#coffee"/></svg><span>Support my projects</span></a>
+      <a class="icon support" href="https://ko-fi.com/githugs" target="_blank" rel="noopener noreferrer" aria-label="Support this project"><svg aria-hidden="true"><use href="#coffee"/></svg><span>Support this project</span></a>
       <a class="icon fork" href="https://github.com/githugsdev/githugs-search" target="_blank" rel="noopener noreferrer" aria-label="Fork it on GitHub" title="Fork it on GitHub"><svg aria-hidden="true"><use href="#fork"/></svg></a>
       <button type="button" class="icon" id="music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true"><use href="#notes"/></svg></button>
       <button type="button" class="icon" id="mode"><svg aria-hidden="true"><use href="#sun"/></svg></button>
@@ -67,6 +67,11 @@
     <ol id="list" role="list"></ol>
     <button type="button" id="more" hidden>More</button>
   </main>
+
+  <!-- BOTTOM -->
+  <footer>
+    <a href="https://githugs.dev">Back to githugs.dev</a>
+  </footer>
 
   <!-- MUSIC. js/music.js runs this -->
   <section id="player" aria-label="Music" hidden>
@@ -106,7 +111,7 @@
   <!-- SUPPORT. js/support.js runs this -->
   <dialog id="support" aria-labelledby="support-title">
     <form method="dialog">
-      <h2 id="support-title">Support my projects</h2>
+      <h2 id="support-title">Support this project</h2>
       <button class="icon" aria-label="Close support"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </form>
     <div id="jar"></div>

@@ -7,6 +7,7 @@
   BASE
   TOP
   RESULTS
+  BOTTOM
   MUSIC
   SETTINGS
   SUPPORT
@@ -41,7 +42,7 @@
   --neon: #d8f54b;
   --on-neon: #0a0a0a;
   --logo: #d8f54b;
-  --orchid: #c395fa; /* purple */
+  --orchid: #cd9afc; /* purple */
   --seen: #cfc3e6;
 
   --read: Read, system-ui, sans-serif;
@@ -90,8 +91,11 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
-  padding: 0 max(var(--side), env(safe-area-inset-right)) 4rem
+  padding: 0 max(var(--side), env(safe-area-inset-right)) 1.25rem
     max(var(--side), env(safe-area-inset-left));
   background: var(--black);
   color: var(--text);
@@ -385,6 +389,33 @@ li img {
 #more:disabled {
   color: var(--dim);
   cursor: default;
+}
+
+/* ==================== BOTTOM ==================== */
+
+:is(header, main) {
+  width: 100%;
+}
+
+/* Stays at the bottom even when there's nothing above it */
+footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  text-align: center;
+}
+
+footer a {
+  color: var(--dim);
+  text-underline-offset: 4px;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+.searched footer {
+  max-width: var(--column);
+  text-align: left;
 }
 
 /* ==================== MUSIC ==================== */
