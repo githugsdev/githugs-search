@@ -1,13 +1,13 @@
 /*
   GITHUGS SEARCH STATIONS
-  made by githugs
+  Made by githugs
 
-  add, swap, or take out any of these. the player makes its list from here
+  Add, swap, or take out any of these. The player makes its list from here
 
-  name    what shows in the player
-  by      who runs it
-  site    where their name goes
-  stream  a plain audio address. its site also has to go in MUSIC in src/worker.js
+  name    What shows in the player
+  by      Who runs it
+  site    Where their name goes
+  stream  A plain audio address. Its site also has to go in MUSIC in src/worker.js
 */
 
 const STATIONS = {

@@ -3,13 +3,13 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
 
-  // my domain. take this line out or put yours in
+  // My domain. Take this line out or put yours in
   "routes": [{ "pattern": "githugs.xyz", "custom_domain": true }],
 
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    // the worker goes first so every answer gets its headers
+    // The worker goes first so every answer gets its headers
     "run_worker_first": true
   }
 }

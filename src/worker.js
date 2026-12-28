@@ -1,9 +1,9 @@
 /*
   GITHUGS SEARCH WORKER
-  made by githugs
+  Made by githugs
 
-  hands over the page and asks brave for results.
-  the key is a secret in cloudflare called BRAVE_KEY
+  Serves the page and asks Brave for results.
+  The key is a secret in Cloudflare called BRAVE_KEY
 
   SETTINGS
   HEADERS
@@ -15,10 +15,10 @@
 
 /* ==================== SETTINGS ==================== */
 
-/* brave gives about 1000 free searches a month. after this many in a day the page opens brave instead */
+/* Brave gives about 1000 free searches a month. After this many in a day the page opens Brave instead */
 const A_DAY = 20;
 
-/* the same search twice in an hour only counts once */
+/* The same search twice in an hour only counts once */
 const KEEP_FOR = 3600;
 
 const PER_PAGE = 15;
@@ -30,7 +30,7 @@ const BRAVE = "https://api.search.brave.com/res/v1/web/search";
 const PICTURES = "https://imgs.search.brave.com";
 const KOFI = "https://ko-fi.com";
 
-/* every site a station plays from */
+/* Every site a station plays from */
 const MUSIC = [
   "https://*.laut.fm",
   "https://*.rainwave.cc",
@@ -41,7 +41,7 @@ const MUSIC = [
 
 /* ==================== HEADERS ==================== */
 
-/* the page can only load what's on this list */
+/* The page can only load what's on this list */
 const ALLOWED = [
   "default-src 'none'",
   "script-src 'self'",
@@ -75,7 +75,7 @@ export default {
   },
 };
 
-/* tells browsers how to add this as a search engine. it fills in whatever address its on */
+/* Tells browsers how to add this as a search engine. It fills in whatever address it's on */
 async function browserCard(request, url, env) {
   const card = await (await env.ASSETS.fetch(request)).text();
   return new Response(card.replace("SITE", url.origin), { headers: { "content-type": "application/opensearchdescription+xml" } });
@@ -93,7 +93,7 @@ async function web(url, env, ctx) {
   const kept = await caches.default.match(key);
   if (kept) return kept;
 
-  /* only counts how many. never what */
+  /* Only counts how many. Never what */
   const today = new Request(`${url.origin}/count/${new Date().toISOString().slice(0, 10)}`);
   const used = Number(await caches.default.match(today).then((count) => count?.text()) || 0);
   if (used >= A_DAY) return json({ full: true });
@@ -116,7 +116,7 @@ async function web(url, env, ctx) {
   }
 }
 
-/* cleans up what the page sent */
+/* Cleans up what the page sent */
 function asked(sent) {
   return {
     q: (sent.get("q") || "").replace(/\s+/g, " ").trim().slice(0, LONGEST),
@@ -130,12 +130,12 @@ function askBrave(key, options) {
   return fetch(`${BRAVE}?${search}`, { headers: { accept: "application/json", "x-subscription-token": key } });
 }
 
-/* keeps only what the page shows */
+/* Keeps only what the page shows */
 function tidy({ title, url, description, age, thumbnail }) {
   return { title: plain(title), url, about: plain(description), age: plain(age), picture: photo(thumbnail) };
 }
 
-/* only braves own copies so the site with the picture never sees who searched. logos stay out */
+/* Only Brave's own copies so the site with the picture never sees who searched. Logos stay out */
 function photo(thumbnail) {
   if (thumbnail?.src?.startsWith(`${PICTURES}/`) && !thumbnail.logo) return thumbnail.src;
 }
@@ -143,7 +143,7 @@ function photo(thumbnail) {
 
 /* ==================== HELPERS ==================== */
 
-/* brave sends little bits of html in the words */
+/* Brave sends little bits of HTML in the words */
 function plain(text) {
   return String(text || "")
     .replace(/<[^>]+>/g, "")
@@ -161,7 +161,7 @@ function json(body, keepFor = 0) {
   return Response.json(body, { headers: { "cache-control": keepFor ? `public, max-age=${keepFor}` : "no-store" } });
 }
 
-/* puts the headers on every answer */
+/* Puts the headers on every answer */
 function dress(response) {
   const dressed = new Response(response.body, response);
   for (const [name, value] of Object.entries(HEADERS)) dressed.headers.set(name, value);

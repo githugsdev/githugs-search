@@ -1,9 +1,9 @@
 /*
   GITHUGS SEARCH SUPPORT
-  made by githugs
+  Made by githugs
 
-  opens my ko-fi in a box so nobody has to leave the page.
-  nothing loads from ko-fi until the button gets pressed
+  Opens my Ko-fi in a box so nobody has to leave the page.
+  Nothing loads from Ko-fi until the button gets pressed
 */
 
 
@@ -13,7 +13,7 @@ const support = document.getElementById("support");
 const jar = document.getElementById("jar");
 
 document.querySelector(".buttons .support").addEventListener("click", (event) => {
-  // let people open it in a new tab if they want to
+  // Let people open it in a new tab if they want to
   if (event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
 
@@ -27,7 +27,7 @@ document.querySelector(".buttons .support").addEventListener("click", (event) =>
   support.showModal();
 });
 
-// a click outside closes it too
+// A click outside closes it too
 support.addEventListener("click", ({ target }) => {
   if (target === support) support.close();
 });

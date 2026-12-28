@@ -1,8 +1,8 @@
 /*
   GITHUGS SEARCH MUSIC
-  made by githugs
+  Made by githugs
 
-  a little radio that keeps playing while you search. the stations are in stations.js
+  A little radio that keeps playing while you search. The stations are in stations.js
 
   PAGE
   PICKER
@@ -60,7 +60,7 @@ function play() {
   });
 }
 
-// its live radio so it lets go of the stream instead of holding its place
+// It's live radio so it lets go of the stream instead of holding its place
 function hush() {
   playing = false;
   audio.pause();

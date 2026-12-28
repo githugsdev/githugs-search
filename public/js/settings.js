@@ -1,6 +1,6 @@
 /*
   GITHUGS SEARCH SETTINGS
-  made by githugs
+  Made by githugs
 
   LIGHT AND DARK
   THE BOX
@@ -44,7 +44,7 @@ choices.addEventListener("change", ({ target }) => {
 
 document.getElementById("cog").addEventListener("click", () => settings.showModal());
 
-// a click outside closes it too
+// A click outside closes it too
 settings.addEventListener("click", ({ target }) => {
   if (target === settings) settings.close();
 });

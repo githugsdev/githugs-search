@@ -1,8 +1,8 @@
 /*
   GITHUGS SEARCH LOOK
-  made by githugs
+  Made by githugs
 
-  runs first so the page never flashes the wrong color
+  Runs first so the page never flashes the wrong color
 
   SAVING
   LIGHT AND DARK
@@ -12,7 +12,7 @@
 
 /* ==================== SAVING ==================== */
 
-// everything stays in this browser
+// Everything stays in this browser
 function read(name, empty) {
   try {
     return JSON.parse(localStorage.getItem(`githugs-${name}`)) ?? empty;
@@ -33,7 +33,7 @@ function keep(name, what) {
 const root = document.documentElement;
 const deviceDark = matchMedia("(prefers-color-scheme: dark)");
 
-// goes with the device until you pick one
+// Goes with the device until you pick one
 function drawMode() {
   const mode = read("mode", deviceDark.matches ? "dark" : "light");
   root.dataset.mode = mode;

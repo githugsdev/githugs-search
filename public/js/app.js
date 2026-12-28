@@ -1,6 +1,6 @@
 /*
   GITHUGS SEARCH
-  made by githugs
+  Made by githugs
 
   SETTINGS
   PAGE
@@ -12,7 +12,7 @@
 
 /* ==================== SETTINGS ==================== */
 
-// where it goes when mine cant answer
+// Where it goes when mine can't answer
 const BACKUP = "https://search.brave.com/search?q=";
 
 
@@ -28,7 +28,7 @@ let words = "";
 let page = 0;
 let turn = 0;
 
-// reads the address and shows the right thing
+// Reads the address and shows the right thing
 function open() {
   words = (new URLSearchParams(location.search).get("q") || "").trim();
   document.body.classList.toggle("searched", Boolean(words));
@@ -39,7 +39,7 @@ function open() {
   else box.focus();
 }
 
-// changes the address without a reload so the music keeps going
+// Changes the address without a reload so the music keeps going
 function goTo(address) {
   history.pushState(null, "", address);
   open();
@@ -69,11 +69,11 @@ async function search() {
     found = { broken: true };
   }
 
-  // a newer search started so this one doesnt matter
+  // A newer search started so this one doesn't matter
   if (mine !== turn) return;
   more.disabled = false;
 
-  // out of searches for today so brave takes this one
+  // Out of searches for today so Brave takes this one
   if (found.full) return location.replace(BACKUP + encodeURIComponent(words));
   if (found.off) return stop("The Brave key isn't in yet.");
   if (found.broken) return stop("That didn't work.");
@@ -108,7 +108,7 @@ function row({ title, url, about, age, picture }) {
   return item;
 }
 
-// the title is already a link so this one stays out of the way of the keyboard
+// The title is already a link so this one stays out of the way of the keyboard
 function photo(picture, url) {
   const link = document.createElement("a");
   link.href = url;
@@ -131,14 +131,14 @@ function part(tag, text) {
   return node;
 }
 
-// just the site and the first bit after it
+// Just the site and the first bit after it
 function where(url) {
   const { hostname, pathname } = new URL(url);
   const first = pathname.split("/")[1];
   return hostname.replace(/^www\./, "") + (first ? ` / ${first}` : "");
 }
 
-// a new tab if you picked that or if theres music on
+// A new tab if you picked that or if there's music on
 list.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (link) link.target = read("tabs", false) || playing ? "_blank" : "";
