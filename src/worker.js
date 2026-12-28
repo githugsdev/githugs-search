@@ -16,7 +16,7 @@
 
 // Brave gives about 1000 free searches a month.
 // After this many in a day the page opens Brave instead
-const DAILY_LIMIT = 20;
+const DAILY_LIMIT = 100;
 
 // The same search twice in an hour only counts once
 const HOUR_IN_SECONDS = 3600;
