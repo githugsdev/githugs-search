@@ -381,7 +381,7 @@ footer {
 }
 
 footer a {
-  color: var(--text);
+  color: inherit;
   text-underline-offset: 4px;
 }
 
