@@ -228,14 +228,6 @@ svg {
   width: 2.5rem;
   color: var(--text);
 }
-.buttons .support {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: auto;
-  padding: 0 0.6rem;
-  text-decoration: none;
-}
 .buttons .icon[aria-pressed="true"] {
   background: var(--neon);
   color: var(--on-neon);
@@ -255,30 +247,10 @@ svg {
   text-align: left;
 }
 
-/* Just the cup when there's no room for the words */
-@media (width <= 640px) {
-  :is([data-size="big"], [data-size="huge"]) .support span {
-    display: none;
-  }
-  .searched .code {
-    display: none;
-  }
-}
-
-@media (width <= 1400px) {
-  .searched .support span {
-    display: none;
-  }
-}
-
+/* Big text needs the room */
 @media (width <= 360px) {
-  .support span {
-    display: none;
-  }
   :is([data-size="big"], [data-size="huge"]) .buttons .icon {
-    justify-content: center;
     width: 1.85rem;
-    padding: 0;
   }
 }
 
@@ -295,6 +267,9 @@ svg {
   }
   .searched .buttons {
     top: 1.4rem;
+  }
+  .searched footer {
+    margin-left: calc(var(--side) - 180px);
   }
 }
 
@@ -398,6 +373,9 @@ li img {
 
 /* Stays at the bottom even when there's nothing above it */
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin-top: auto;
   padding-top: 3rem;
   color: var(--dim);
@@ -417,11 +395,11 @@ footer a:hover {
 #player {
   position: fixed;
   bottom: max(1rem, env(safe-area-inset-bottom));
-  left: max(var(--side), env(safe-area-inset-left));
+  right: max(var(--side), env(safe-area-inset-right));
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  width: min(20rem, 100vw - 2rem);
+  width: min(22rem, 100vw - 2rem);
   padding: 0.375rem;
   border: 1.5px solid var(--edge);
   border-radius: var(--soft);
@@ -469,8 +447,25 @@ footer a:hover {
   color: var(--on-neon);
 }
 
-.has-player {
+/* So it never covers the results or the links at the bottom */
+.searched.has-player {
   padding-bottom: 7rem;
+}
+@media (width <= 760px) {
+  .has-player {
+    padding-bottom: 7rem;
+  }
+}
+
+/* The little window it pops out to */
+.popped-out {
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0.5rem;
+}
+.popped-out #player {
+  position: static;
+  width: 100%;
 }
 
 /* ==================== SETTINGS ==================== */
@@ -569,6 +564,7 @@ fieldset label:has(:focus-visible) {
 }
 /* Lines up with the words */
 .about footer {
+  display: block;
   max-width: 40rem;
   margin-inline: auto;
 }
