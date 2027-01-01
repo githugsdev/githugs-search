@@ -11,14 +11,14 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Settings for text size, safe search, and new tabs
 - A radio that keeps playing while you search and pops out into its own little window in Chrome and Edge
 
-Your settings stay in your browser. The Worker counts how many searches happen in a day and never saves who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
+Your settings stay in your browser. The Worker saves what time each search happened and if it asked Brave, so I know what I owe. It never saves the words or who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
 
 ## Make your own
 
 You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account, [Node](https://nodejs.org), and a [Brave Search API](https://brave.com/search/api/) key on the Search plan. Brave asks for a card and gives you $5 of free credit every month.
 
 1. Fork this repo and clone your fork.
-2. Open `wrangler.jsonc`. Take out the `routes` line or put your own domain in it.
+2. Open `wrangler.jsonc`. Take out the `routes` line or put your own domain in it. Take out `d1_databases` too. To keep your own count, make a [D1 database](https://developers.cloudflare.com/d1/get-started/), put its name and id there, and run `searches.sql` on it.
 3. Put it live:
 
 ```
@@ -52,6 +52,7 @@ https://githugs.xyz/?q=%s
 | File | What's in it |
 | --- | --- |
 | `src/worker.js` | Talks to Brave. The daily limit is at the top. |
+| `searches.sql` | The table for the times |
 | `public/index.html` | The page |
 | `public/about.html` | How it works and what happens to a search. Make it true for yours if you change things. |
 | `public/style.css` | Colors are at the top |

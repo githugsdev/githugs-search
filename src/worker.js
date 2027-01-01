@@ -173,8 +173,18 @@ function getCountKey(origin) {
   return new Request(`${origin}/count/${today}`);
 }
 
-// Only counts how many. Never what
-async function readCount(key) {
+// Without a database every city Cloudflare is in keeps its own count, so people far away
+// from each other don't share the limit. With one there's a single count for everyone
+async function readCount(key, env) {
+  if (env.SEARCHES) {
+    const { asked } = await env.SEARCHES.prepare(
+      "select count(*) as asked from searches where what = 'new' and at >= ?",
+    )
+      .bind(new Date().setUTCHours(0, 0, 0, 0))
+      .first();
+    return asked;
+  }
+
   const saved = await caches.default.match(key);
   return saved ? Number(await saved.text()) : 0;
 }
@@ -184,6 +194,14 @@ function saveCount(key, count) {
     headers: { "cache-control": `public, max-age=${COUNT_IN_SECONDS}` },
   });
   return caches.default.put(key, response);
+}
+
+// What time it happened and if Brave charged me for it. Never the words.
+// new asked Brave, saved was a repeat, full hit the limit, and broken didn't work
+async function keepTime(env, what) {
+  await env.SEARCHES?.prepare("insert into searches (at, what) values (?, ?)")
+    .bind(Date.now(), what)
+    .run();
 }
 
 // ==================== SEARCH ====================
@@ -202,23 +220,30 @@ async function search(url, env, ctx) {
   const searchKey = getSearchKey(url.origin, asked);
   const saved = await caches.default.match(searchKey);
   if (saved) {
+    ctx.waitUntil(keepTime(env, "saved"));
     return saved;
   }
 
   const countKey = getCountKey(url.origin);
-  const count = await readCount(countKey);
+  // If it can't tell how many there were then it acts full so I never get a surprise bill
+  const count = await readCount(countKey, env).catch(() => DAILY_LIMIT);
   if (count >= DAILY_LIMIT) {
+    ctx.waitUntil(keepTime(env, "full"));
     return makeJson({ full: true });
   }
 
   try {
     const response = await askBrave(env.BRAVE_KEY, asked);
     if (isOutOfSearches(response)) {
+      ctx.waitUntil(keepTime(env, "full"));
       return makeJson({ full: true });
     }
     if (!response.ok) {
+      ctx.waitUntil(keepTime(env, "broken"));
       return makeJson({ broken: true });
     }
+
+    ctx.waitUntil(keepTime(env, "new"));
 
     const { web, query } = await response.json();
     const results = (web?.results ?? []).filter(isWebPage).map(makeResult);

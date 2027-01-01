@@ -6,6 +6,15 @@
   // My domain. Take this line out or put yours in
   "routes": [{ "pattern": "githugs.xyz", "custom_domain": true }],
 
+  // Where I keep what time every search happened. Take this out or put yours in
+  "d1_databases": [
+    {
+      "binding": "SEARCHES",
+      "database_name": "counts",
+      "database_id": "284e8039-41b7-4fee-9aa3-eed7b13760cd"
+    }
+  ],
+
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
