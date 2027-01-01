@@ -11,11 +11,11 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Settings for text size, safe search, and new tabs
 - A radio that keeps playing while you search and pops out into its own little window in Chrome and Edge
 
-Your settings stay in your browser. The Worker counts how many searches happen in a day. It keeps a set of results for an hour so the same search doesn't count twice and never saves who asked. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
+Your settings stay in your browser. The Worker counts how many searches happen in a day and never saves who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
 
 ## Make your own
 
-You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account, [Node](https://nodejs.org), and a [Brave Search API](https://brave.com/search/api/) key on the Search plan.
+You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account, [Node](https://nodejs.org), and a [Brave Search API](https://brave.com/search/api/) key on the Search plan. Brave asks for a card and gives you $5 of free credit every month.
 
 1. Fork this repo and clone your fork.
 2. Open `wrangler.jsonc`. Take out the `routes` line or put your own domain in it.
@@ -65,7 +65,7 @@ https://githugs.xyz/?q=%s
 
 - **Colors:** the variables at the top of `public/style.css`
 - **Stations:** `public/js/stations.js`. A new audio station also goes in `MUSIC` in `src/worker.js`.
-- **Searches a day:** `DAILY_LIMIT` in `src/worker.js`. Brave's free credit covers about 1,000 a month. After the limit the page opens Brave Search so it still works.
+- **Searches a day:** `DAILY_LIMIT` in `src/worker.js`. It's 100 now and Brave's free credit covers about 1,000 a month, so change it to 30 if you never want to pay. After the limit the page opens Brave Search so it still works.
 - **Name, fork link, and donate button:** `public/index.html`, `public/about.html`, and `public/opensearch.xml`. Please swap my Ko-fi for yours.
 
 ## Help make it better

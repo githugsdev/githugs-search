@@ -168,10 +168,18 @@ function showPage() {
   }
 }
 
+// Tells count.js that someone searched and never what for
+function openPage() {
+  showPage();
+  if (query) {
+    document.dispatchEvent(new CustomEvent("count", { detail: "web search" }));
+  }
+}
+
 // Changes the address without a reload so the music keeps going
 function goTo(address) {
   history.pushState(null, "", address);
-  showPage();
+  openPage();
   scrollTo(0, 0);
 }
 
@@ -210,4 +218,4 @@ resultList.addEventListener("click", ({ target }) => {
 });
 
 window.addEventListener("popstate", showPage);
-showPage();
+openPage();
