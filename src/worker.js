@@ -35,13 +35,9 @@ const PICTURES = "https://imgs.search.brave.com";
 // Counts visits on my own site. If you made your own copy this does nothing
 const COUNTS = "https://counts.githugs.workers.dev";
 
-// Every site a station plays from
-const MUSIC = [
-  "https://*.laut.fm",
-  "https://*.rainwave.cc",
-  "https://coderadio-admin-v2.freecodecamp.org",
-  "https://stream.nightride.fm",
-];
+// The bits sites add to a link to follow you around
+const TRACKERS =
+  /^(utm_\w+|gclid|gbraid|wbraid|dclid|srsltid|fbclid|igshid|msclkid|yclid|twclid|ttclid|mc_cid|mc_eid|mkt_tok|_hsenc|_hsmi|ref_src)(=|$)/i;
 
 // ==================== HEADERS ====================
 
@@ -54,7 +50,6 @@ const CONTENT_SECURITY_POLICY = [
   `connect-src 'self' ${COUNTS}`,
   "form-action 'self'",
   `img-src 'self' data: ${PICTURES}`,
-  `media-src ${MUSIC.join(" ")}`,
   "base-uri 'none'",
   "frame-ancestors 'none'",
 ].join("; ");
@@ -123,11 +118,22 @@ function getPicture(thumbnail) {
   return isBraveCopy && !thumbnail.logo ? thumbnail.src : undefined;
 }
 
+// Takes the trackers off and leaves the rest of the link alone
+function cleanUrl(address) {
+  const url = new URL(address);
+  url.search = url.search
+    .slice(1)
+    .split("&")
+    .filter((part) => !TRACKERS.test(part))
+    .join("&");
+  return url.href;
+}
+
 // Keeps only what the page shows
 function makeResult({ title, url, description, age, thumbnail }) {
   return {
     title: removeHtml(title),
-    url,
+    url: cleanUrl(url),
     about: removeHtml(description),
     age: removeHtml(age),
     picture: getPicture(thumbnail),
@@ -135,7 +141,7 @@ function makeResult({ title, url, description, age, thumbnail }) {
 }
 
 function isWebPage({ url }) {
-  return /^https?:/.test(url);
+  return /^https?:/.test(url) && URL.canParse(url);
 }
 
 // ==================== BRAVE ====================

@@ -176,7 +176,7 @@ function openPage() {
   }
 }
 
-// Changes the address without a reload so the music keeps going
+// Changes the address without a reload
 function goTo(address) {
   history.pushState(null, "", address);
   openPage();
@@ -209,11 +209,11 @@ moreButton.addEventListener("click", () => {
   search();
 });
 
-// A new tab if you picked that or if there's music on
+// A new tab if you picked that
 resultList.addEventListener("click", ({ target }) => {
   const link = target.closest("a");
   if (link) {
-    link.target = readSetting("tabs", false) || isPlaying ? "_blank" : "";
+    link.target = readSetting("tabs", false) ? "_blank" : "";
   }
 });
 
