@@ -10,8 +10,9 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Light and dark mode
 - Settings for text size, safe search, and new tabs
 - Takes the trackers off the links
+- Hides any site you don't want to see again
 
-Your settings stay in your browser. The Worker saves what time each search happened and if it asked Brave so I know what I owe. It never saves the words or who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
+Your settings and hidden sites stay in your browser. The Worker saves what time each search happened and if it asked Brave so I know what I owe. It never saves the words or who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
 
 ## Make your own
 
@@ -57,6 +58,7 @@ https://githugs.xyz/?q=%s
 | `public/about.html` | How it works and what happens to a search. Make it true for yours if you change things. |
 | `public/style.css` | Colors are at the top |
 | `public/js/app.js` | Searching and results |
+| `public/js/hide.js` | Hiding sites and bringing them back |
 | `public/js/settings.js` | The settings box and the light switch |
 | `public/js/look.js` | Saves settings and sets the colors before the page shows |
 

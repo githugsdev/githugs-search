@@ -35,9 +35,8 @@ function makeResultLink(url) {
 
 // Just the site and the first bit after it
 function shortenUrl(url) {
-  const { hostname, pathname } = new URL(url);
-  const site = hostname.replace(/^www\./, "");
-  const folder = pathname.split("/")[1];
+  const site = getSite(url);
+  const folder = new URL(url).pathname.split("/")[1];
   return folder ? `${site} / ${folder}` : site;
 }
 
@@ -63,8 +62,10 @@ function makeResult({ title, url, about, age, picture }) {
   link.append(makeElement("span", shortenUrl(url)), makeElement("b", title));
 
   const description = [age, about].filter(Boolean).join(" · ");
+  const site = getSite(url);
   const item = document.createElement("li");
-  item.append(link, makeElement("p", description));
+  item.dataset.site = site;
+  item.append(link, makeElement("p", description), makeHideButton(site));
 
   if (picture) {
     item.append(makePicture(picture, url));
@@ -85,11 +86,12 @@ function showResults({ results, more }) {
 
   note.textContent = "";
   resultList.append(...items);
+  updateResults();
   moreButton.hidden = !more;
 
   // More was pressed so the keyboard picks up at the first new one
   if (page > 0) {
-    items[0]?.querySelector("a").focus();
+    items.find(({ hidden }) => !hidden)?.querySelector("a").focus();
   }
 }
 
@@ -146,6 +148,8 @@ function restartSearch() {
 
   page = 0;
   resultList.replaceChildren();
+  updateResults();
+  closeUndo();
   moreButton.hidden = true;
   search();
 }

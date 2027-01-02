@@ -335,6 +335,68 @@ li img {
   object-fit: cover;
 }
 
+/* Hides a site. It sits on the same line as the address */
+#list li {
+  position: relative;
+}
+#list li > a:first-child {
+  padding-right: 2.5rem;
+}
+.hide-site {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--dim);
+}
+li:has(img) .hide-site {
+  right: 6.5rem;
+}
+.hide-site svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.hide-site:hover {
+  color: var(--text);
+}
+
+#all-hidden {
+  margin: 0;
+  color: var(--dim);
+}
+
+#undo {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--soft);
+  background: var(--tile);
+  translate: -50%;
+}
+#undo p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#undo button {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--neon);
+  color: var(--on-neon);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 #more {
   width: 100%;
   min-height: 3rem;
@@ -464,6 +526,47 @@ fieldset label:has(:focus-visible) {
   height: 1.4rem;
   margin: 0;
   accent-color: var(--orchid);
+}
+
+h3 {
+  margin: 0 0 0.375rem;
+  font: inherit;
+  font-weight: 600;
+}
+#none-hidden {
+  margin: 0;
+  color: var(--dim);
+}
+#none-hidden:focus {
+  outline: 0;
+}
+
+#hidden-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#hidden-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#hidden-list span {
+  color: inherit;
+  font-size: inherit;
+}
+#hidden-list button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--orchid);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 /* ==================== ABOUT ==================== */
