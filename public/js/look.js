@@ -9,7 +9,7 @@
 
 // ==================== SAVING ====================
 
-// Everything stays in this browser. Some browsers block storage, so both of
+// Everything stays in this browser. Some browsers block storage so both of
 // these are allowed to fail
 function readSetting(name, fallback) {
   try {

@@ -11,7 +11,7 @@ It's one Cloudflare Worker and some plain HTML, CSS, and JavaScript. There's not
 - Settings for text size, safe search, and new tabs
 - A radio that keeps playing while you search and pops out into its own little window in Chrome and Edge
 
-Your settings stay in your browser. The Worker saves what time each search happened and if it asked Brave, so I know what I owe. It never saves the words or who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
+Your settings stay in your browser. The Worker saves what time each search happened and if it asked Brave so I know what I owe. It never saves the words or who asked. It keeps results for an hour so the same search doesn't count twice. `public/js/count.js` counts visits on githugs.xyz and does nothing on your copy.
 
 ## Make your own
 
@@ -66,7 +66,7 @@ https://githugs.xyz/?q=%s
 
 - **Colors:** the variables at the top of `public/style.css`
 - **Stations:** `public/js/stations.js`. A new audio station also goes in `MUSIC` in `src/worker.js`.
-- **Searches a day:** `DAILY_LIMIT` in `src/worker.js`. It's 100 now and Brave's free credit covers about 1,000 a month, so change it to 30 if you never want to pay. After the limit the page opens Brave Search so it still works.
+- **Searches a day:** `DAILY_LIMIT` in `src/worker.js`. It's 100 now and Brave's free credit covers about 1,000 a month so change it to 30 if you never want to pay. After the limit the page opens Brave Search so it still works.
 - **Name, fork link, and donate button:** `public/index.html`, `public/about.html`, and `public/opensearch.xml`. Please swap my Ko-fi for yours.
 
 ## Help make it better

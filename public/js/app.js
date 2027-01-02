@@ -87,7 +87,7 @@ function showResults({ results, more }) {
   resultList.append(...items);
   moreButton.hidden = !more;
 
-  // More was pressed, so the keyboard picks up at the first new one
+  // More was pressed so the keyboard picks up at the first new one
   if (page > 0) {
     items[0]?.querySelector("a").focus();
   }

@@ -127,7 +127,7 @@ function togglePlayer() {
 // ==================== LITTLE WINDOW ====================
 
 // It stays on top of everything so you can go do other stuff. The music is still
-// in this tab, so moving the player never stops it
+// in this tab so moving the player never stops it
 
 function updatePopOutButton() {
   const label = littleWindow ? "Put it back" : "Pop it out";
@@ -135,7 +135,7 @@ function updatePopOutButton() {
   popOutButton.title = label;
 }
 
-// The little window starts out empty, so it needs my styles and icons
+// The little window starts out empty so it needs my styles and icons
 function dressLittleWindow({ document: page }) {
   const styles = document.querySelector('link[rel="stylesheet"]').cloneNode();
   const icons = document.getElementById("play-icon").closest("svg");
@@ -209,7 +209,7 @@ document.getElementById("music-off").addEventListener("click", () => {
   musicButton.focus();
 });
 
-// Not every browser can do this yet, so the button only shows up in the ones that can
+// Not every browser can do this yet so the button only shows up in the ones that can
 if ("documentPictureInPicture" in window) {
   popOutButton.hidden = false;
   popOutButton.addEventListener("click", togglePopOut);

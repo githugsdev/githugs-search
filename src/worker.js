@@ -173,7 +173,7 @@ function getCountKey(origin) {
   return new Request(`${origin}/count/${today}`);
 }
 
-// Without a database every city Cloudflare is in keeps its own count, so people far away
+// Without a database every city Cloudflare is in keeps its own count so people far away
 // from each other don't share the limit. With one there's a single count for everyone
 async function readCount(key, env) {
   if (env.SEARCHES) {
@@ -206,9 +206,17 @@ async function keepTime(env, what) {
 
 // ==================== SEARCH ====================
 
+// Searches I already have don't count
+async function isTooFast(request, env) {
+  if (!env.TRIES) return false;
+  const key = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const { success } = await env.TRIES.limit({ key });
+  return !success;
+}
+
 // Answers with results, or says why there aren't any.
 // off means there's no key, full means it's out of searches, and broken is anything else
-async function search(url, env, ctx) {
+async function search(request, url, env, ctx) {
   const asked = readSearch(url.searchParams);
   if (!asked.query) {
     return makeJson({ results: [] });
@@ -222,6 +230,10 @@ async function search(url, env, ctx) {
   if (saved) {
     ctx.waitUntil(keepTime(env, "saved"));
     return saved;
+  }
+
+  if (await isTooFast(request, env)) {
+    return makeJson({ full: true });
   }
 
   const countKey = getCountKey(url.origin);
@@ -276,7 +288,7 @@ function getResponse(request, env, ctx) {
 
   switch (url.pathname) {
     case "/web":
-      return search(url, env, ctx);
+      return search(request, url, env, ctx);
     case "/opensearch.xml":
       return makeOpenSearch(request, url, env);
     default:

@@ -6,6 +6,19 @@
   // My domain. Take this line out or put yours in
   "routes": [{ "pattern": "githugs.xyz", "custom_domain": true }],
 
+  // Only my real address works
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // New searches a minute from the same address so one person can't use up the day
+  "ratelimits": [
+    {
+      "name": "TRIES",
+      "namespace_id": "4105",
+      "simple": { "limit": 20, "period": 60 }
+    }
+  ],
+
   // Where I keep what time every search happened. Take this out or put yours in
   "d1_databases": [
     {
